@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RocketSim Visualizer</title>
+    <style>
+        body {
+            margin: 0;
+            overflow: hidden;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #191919;
+            color: #DDDDDD;
+        }
+        #canvas-container {
+            width: 100vw;
+            height: 100vh;
+            position: relative;
+        }
+        #info-panel {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            background: rgba(25, 25, 25, 0.9);
+            padding: 15px;
+            border: 1px solid #5A5A5A;
+            border-radius: 4px;
+            min-width: 200px;
+            z-index: 100;
+        }
+        #info-panel h3 {
+            margin: 0 0 10px 0;
+            font-size: 14px;
+            color: #3D7848;
+        }
+        #info-panel p {
+            margin: 5px 0;
+            font-size: 12px;
+        }
+        .status-connected { color: #3D7848; }
+        .status-disconnected { color: #AA5555; }
+    </style>
+</head>
+<body>
+    <div id="canvas-container"></div>
+    <div id="info-panel">
+        <h3>RocketSim Visualizer</h3>
+        <p>FPS: <span id="fps">0</span></p>
+        <p>Status: <span id="status" class="status-disconnected">Disconnected</span></p>
+        <p>Ball Speed: <span id="ball-speed">0</span> kph</p>
+        <p>Cars: <span id="car-count">0</span></p>
+        <p style="font-size: 10px; color: #888; margin-top: 10px;">
+            LMB - Cycle spectate<br>
+            P - Closest to ball
+        </p>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://unpkg.com/three@0.128.0/examples/js/loaders/OBJLoader.js"></script>
+    <script src="ribbon.js"></script>
+    <script src="states.js"></script>
+    <script src="config.js"></script>
+    <script src="renderer.js"></script>
+    <script src="socket_listener.js"></script>
+    <script src="main.js"></script>
+</body>
+</html>
