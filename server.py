@@ -1,10 +1,9 @@
 import asyncio
-import websockets
 import threading
 import http.server
 import socketserver
-import time
 import webbrowser
+import websockets
 
 # Config
 UDP_PORT = 9273
