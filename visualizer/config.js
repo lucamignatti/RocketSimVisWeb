@@ -1,4 +1,3 @@
-// config.js
 class Config {
     constructor() {
         this.cameraDistance = 300;
