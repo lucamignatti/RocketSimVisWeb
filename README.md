@@ -2,7 +2,7 @@
 
 My three.js rewrite of [RocketSimVis](https://github.com/ZealanL/RocketSimVis) for [RocketSim](https://github.com/ZealanL/RocketSim)
 
-<img width="724" height="659" alt="image" src="https://github.com/user-attachments/assets/ec028ca5-447e-4fc2-87b9-4183b472acd1" />
+<img width="362" height="330" alt="image" src="https://github.com/user-attachments/assets/ec028ca5-447e-4fc2-87b9-4183b472acd1" />
 
 This visualizer was built with the intention of replicating RocketSimVis's simple look while offering support for rendering in browsers
 
