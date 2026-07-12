@@ -1,14 +1,16 @@
 import asyncio
+import os
 import threading
 import http.server
 import socketserver
-import webbrowser
 import websockets
 
-# Config
-UDP_PORT = 9273
-WS_PORT = 9274
-HTTP_PORT = 9275
+# Config (pulsar patch: env-overridable, headless, localhost-only)
+UDP_PORT = int(os.environ.get("RSVIS_UDP_PORT", 9273))
+WS_PORT = int(os.environ.get("RSVIS_WS_PORT", 9274))
+HTTP_PORT = int(os.environ.get("RSVIS_HTTP_PORT", 9275))
+BIND_ADDR = os.environ.get("RSVIS_BIND", "127.0.0.1")
+SERVE_DIR = os.path.dirname(os.path.abspath(__file__))
 
 # Clients
 clients = set()
@@ -56,9 +58,10 @@ class UDPServerProtocol(asyncio.DatagramProtocol):
 
 # HTTP server in a separate thread
 def run_http_server():
-    Handler = http.server.SimpleHTTPRequestHandler
-    with socketserver.TCPServer(("", HTTP_PORT), Handler) as httpd:
-        print(f"Serving HTTP on http://localhost:{HTTP_PORT}")
+    Handler = lambda *a, **kw: http.server.SimpleHTTPRequestHandler(*a, directory=SERVE_DIR, **kw)
+    socketserver.TCPServer.allow_reuse_address = True
+    with socketserver.TCPServer((BIND_ADDR, HTTP_PORT), Handler) as httpd:
+        print(f"Serving HTTP on http://{BIND_ADDR}:{HTTP_PORT}")
         try:
             httpd.serve_forever()
         except KeyboardInterrupt:
@@ -81,8 +84,8 @@ async def main():
 
     # Start WebSocket server
     try:
-        ws_server = await websockets.serve(ws_handler, 'localhost', WS_PORT)
-        print(f"WebSocket server listening on ws://localhost:{WS_PORT}")
+        ws_server = await websockets.serve(ws_handler, BIND_ADDR, WS_PORT)
+        print(f"WebSocket server listening on ws://{BIND_ADDR}:{WS_PORT}")
     except Exception as e:
         print(f"Failed to start WebSocket server: {e}")
         udp_transport.close()
@@ -100,9 +103,6 @@ if __name__ == "__main__":
     # Start HTTP server in thread
     http_thread = threading.Thread(target=run_http_server, daemon=True)
     http_thread.start()
-
-    # Automatically open the browser
-    webbrowser.open(f"http://localhost:{HTTP_PORT}/visualizer/visualizer.html")
 
     # Run asyncio loop
     try:

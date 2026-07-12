@@ -9,9 +9,18 @@ class SocketListener {
     }
 
     connect(port = 9274) {
-        this.ws = new WebSocket(`ws://localhost:${port}`);
+        // pulsar patch: derive the websocket endpoint from how the page was loaded, so the
+        // visualizer works both locally (http://localhost:9275 -> ws://localhost:9274) and
+        // remotely through tailscale serve (https://<host>:8443 -> wss://<host>:10000).
+        let url;
+        if (location.protocol === 'https:') {
+            url = `wss://${location.hostname}:10000`;
+        } else {
+            url = `ws://${location.hostname || 'localhost'}:${port}`;
+        }
+        this.ws = new WebSocket(url);
         this.ws.onopen = () => {
-            console.log(`WebSocket opened to ws://localhost:${port}`);
+            console.log(`WebSocket opened to ${url}`);
             // Do not set connected to true here
         };
         this.ws.onmessage = (event) => {
